@@ -191,7 +191,10 @@ function ModuleCard({ module, index, expanded, dragging, dropTarget, onExpand, o
         <label>Module type<input value={moduleType} readOnly title="Provider and renderer implementation used by this instance" /></label>
         <label>Duration <small>ms</small><input min="1" type="number" value={module.duration} onChange={(e) => update("duration", Number(e.target.value))} /></label>
         <label>Refresh time <small>ms, optional</small><input min="1" type="number" value={module.refreshTime ?? ""} onChange={(e) => update("refreshTime", e.target.value ? Number(e.target.value) : undefined)} /></label>
-        <label>City <small>optional</small><input value={module.city ?? ""} onChange={(e) => update("city", e.target.value || undefined)} /></label>
+        <label>City <small>optional</small><input value={moduleType === "date-and-time" && typeof module.payload?.city === "string" ? module.payload.city : module.city ?? ""} onChange={(e) => moduleType === "date-and-time" ? update("payload", { ...module.payload, city: e.target.value || undefined }) : update("city", e.target.value || undefined)} /></label>
+        {moduleType === "date-and-time" && <label>WeatherAPI key
+          <input type="password" value={typeof module.payload?.weatherApiKey === "string" ? module.payload.weatherApiKey : ""} onChange={(e) => update("payload", { ...module.payload, weatherApiKey: e.target.value || undefined })} placeholder="Paste your WeatherAPI key" />
+        </label>}
         <label>Data source<select value={module.dataSource ?? "api"} onChange={(e) => {
           const dataSource = e.target.value as "api" | "configuration";
           onChange({ ...module, dataSource, staticData: dataSource === "configuration" ? (module.staticData ?? { text: "Your message" }) : undefined });
