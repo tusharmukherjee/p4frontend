@@ -89,6 +89,15 @@ export const upstoxApi = {
     }),
 };
 
+export const weatherApi = {
+  keyStatus: (credentials: Credentials) =>
+    request<{ configured: boolean }>("/api/weatherapi/key", credentials),
+  saveKey: (credentials: Credentials, apiKey: string) =>
+    request<{ configured: boolean }>("/api/weatherapi/key", credentials, {
+      method: "PUT", body: JSON.stringify({ apiKey }),
+    }),
+};
+
 export interface OAuthStatus {
   connected: boolean;
   expiresAt: string | null;
